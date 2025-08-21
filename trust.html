@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>MillenniumSoft Academy — المراحل التعليمية</title>
+
+  <!-- FontAwesome CDN -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+
+  <style>
+    /* =======================
+       STYLES — كامل داخل الملف
+       ======================= */
+    :root{
+      --bg1: linear-gradient(135deg,#d71fdd 0%, #1664eb 40%, #15d3ec 100%);
+      --card-grad: linear-gradient(135deg,#1dbbc0,#002fff);
+      --glass: rgb(192, 43, 43);
+      --accent: #ffffff;
+      --text: #4ffc1a;
+      --muted: #18c1c7;
+      --glass-2: rgb(211, 27, 27);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family: "Tajawal", Arial, sans-serif;background:var(--bg1);color:var(--text);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    button{font-family:inherit}
+
+    /* Header / Hero */
+    .hero{
+      padding:28px 20px;
+      background: linear-gradient(90deg, rgb(212, 8, 168), rgb(6, 182, 226));
+      border-bottom: 1px solid rgb(12, 209, 209);
+      display:flex;align-items:center;justify-content:center;position:relative;
+    }
+    .hero .hero-inner{text-align:center;max-width:980px}
+    .hero h1{font-size:28px;margin:0 0 6px}
+    .subtitle{color:var(--muted);margin:0;font-size:14px}
+
+    .container{max-width:1200px;margin:28px auto;padding:0 18px}
+
+    /* Stages grid */
+    .stages-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .stage-card{
+      background: linear-gradient(180deg, rgb(15, 204, 218), rgb(221, 25, 221));
+      border-radius:14px;padding:18px;display:flex;flex-direction:column;align-items:center;box-shadow:0 10px 30px rgb(5, 195, 233);transition:transform .32s, box-shadow .32s;
+      border: 1px solid rgb(31, 50, 223);
+    }
+    .stage-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgb(255, 0, 234)}
+    .icon-wrap{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:12px;background:var(--card-grad);box-shadow:0 6px 20px rgb(0, 225, 255)}
+    .icon-wrap i{font-size:34px;color:rgb(255, 255, 255)}
+
+    /* page sections */
+    .page { display:none }
+    .page.active { display:block }
+
+    /* grades / term list */
+    .grades-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+    .grade-card{
+      background: linear-gradient(135deg, rgb(255, 0, 255), rgb(1, 255, 242));
+      border-radius:12px;padding:14px;border:1px solid rgb(7, 197, 255);
+      display:flex;flex-direction:column;align-items:center;transition:transform .25s;
+    }
+    .grade-card h3{margin:6px 0 8px}
+    .grade-card .term-buttons{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+    .term-btn{
+      background:linear-gradient(180deg, rgba(7, 233, 222, 0.986), rgb(245, 3, 185));
+      padding:10px 14px;border-radius:10px;border:1px solid rgb(9, 236, 225);
+      cursor:pointer;min-width:120px;text-align:center;transition:transform .18s;
+    }
+    .term-btn:hover{transform:translateY(-6px)}
+
+    /* materials */
+    .materials-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:16px}
+    .material-card{
+      background:linear-gradient(180deg, rgb(11, 204, 230), rgb(230, 8, 238));
+      border-radius:12px;padding:12px;text-align:center;border:1px solid rgb(6, 255, 234);
+      cursor:pointer;transition:transform .2s, box-shadow .2s;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    }
+    .material-card:hover{transform:translateY(-6px);box-shadow: 0 12px 30px rgb(0, 81, 255)}
+    .material-card i{font-size:28px;margin-bottom:8px;color:var(--accent)}
+    .material-card small{color:var(--muted)}
+    .material-title{font-weight:700}
+
+    /* branch cards */
+    .branch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:14px}
+    .branch-card{
+      background:linear-gradient(90deg, rgb(255, 0, 200), rgb(2, 255, 255));
+      padding:10px;border-radius:10px;border:1px solid rgb(5, 221, 250);text-align:center;cursor:pointer;
+    }
+
+    /* video list */
+    .video-list{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+    .video-item{background:rgb(0, 0, 0);padding:10px;border-radius:10px;border:1px solid rgb(228, 13, 13);display:flex;justify-content:space-between;align-items:center}
+    .video-item .meta{display:flex;flex-direction:column}
+    .video-item .title{font-weight:600}
+    .video-item .duration{color:var(--muted);font-size:13px}
+    .open-btn{background:var(--accent);color:rgb(58, 224, 17);padding:8px 10px;border-radius:8px;border:none;cursor:pointer}
+
+    /* toolbar */
+    .toolbar{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:14px}
+    .btn{background:rgb(0, 225, 255);padding:8px 12px;border-radius:10px;border:1px solid rgb(0, 0, 0);cursor:pointer}
+
+    /* back button */
+    .back-btn{position:fixed;left:18px;top:18px;z-index:999}
+    .back-btn a{display:inline-block;background:rgb(0, 0, 0);padding:8px 12px;border-radius:9px;border:1px solid rgb(209, 27, 27);color:var(--text)}
+
+    /* footer */
+    .foot{max-width:1200px;margin:30px auto;padding:20px 18px;color:var(--muted);text-align:center}
+
+    /* responsive */
+    @media(max-width:600px){
+      .hero h1{font-size:20px}
+      .icon-wrap{width:64px;height:64px}
+      .material-card{padding:10px}
+    }
+  </style>
+</head>
+<body>
+  <!-- Back to top / home button -->
+  <div class="back-btn" id="homeBtn" style="display:none"><a href="#" id="homeLink"><i class="fa-solid fa-house"></i> الرئيسية</a></div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>📚    MillenniumSoft Academy</h1>
+      <p class="subtitle">معنا سوف تتعلم وتتقن وتتميز </p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ========== PAGE: Home (Stages) ========== -->
+    <section id="page-home" class="page active">
+      <section class="stages-grid" id="stagesGrid">
+        <!-- بطاقات المراحل تتولد ديناميكياً -->
+      </section>
+    </section>
+
+    <!-- ========== PAGE: Stage (Grades list) ========== -->
+    <section id="page-stage" class="page">
+      <div id="stageHeader" style="text-align:center">
+        <h2 id="stageTitle">المرحلة</h2>
+        <p class="subtitle" id="stageSubtitle">اختر الصف ثم الترم</p>
+      </div>
+
+      <div class="grades-grid" id="gradesGrid"></div>
+      <div class="toolbar" style="margin-top:18px">
+        <button class="btn" onclick="navigateTo('home')"><i class="fa-solid fa-arrow-right"></i> العودة للرئيسية</button>
+      </div>
+    </section>
+
+    <!-- ========== PAGE: Material (terms -> materials) ========== -->
+    <section id="page-materials" class="page">
+      <div id="materialHeader" style="text-align:center">
+        <h2 id="materialTitle">المواد</h2>
+        <p class="subtitle" id="materialSubtitle">اضغط على المادة لعرض فروعها أو الفيديوهات</p>
+      </div>
+
+      <div id="materialsGrid" class="materials-grid"></div>
+
+      <div class="toolbar">
+        <button class="btn" id="openInNewTabBtn"><i class="fa-solid fa-up-right-from-square"></i> فتح هذه الصفحة في تبويب جديد</button>
+        <button class="btn" onclick="navigateBack()"><i class="fa-solid fa-arrow-right"></i> رجوع</button>
+      </div>
+    </section>
+
+    <!-- ========== PAGE: Branches (material branches) ========== -->
+    <section id="page-branches" class="page">
+      <div id="branchHeader" style="text-align:center">
+        <h2 id="branchTitle">الفروع</h2>
+        <p class="subtitle" id="branchSubtitle">اختر فرع المادة لعرض الفيديوهات</p>
+      </div>
+
+      <div id="branchGrid" class="branch-grid"></div>
+
+      <div class="toolbar">
+        <button class="btn" onclick="navigateBack()"><i class="fa-solid fa-arrow-right"></i> رجوع</button>
+      </div>
+    </section>
+
+    <!-- ========== PAGE: Videos (list) ========== -->
+    <section id="page-videos" class="page">
+      <div id="videosHeader" style="text-align:center">
+        <h2 id="videosTitle">قائمة الفيديوهات</h2>
+        <p class="subtitle" id="videosSubtitle">اضغط فتح لتشغيل الفيديو في نافذة جديدة</p>
+      </div>
+
+      <div id="videosList" class="video-list"></div>
+
+      <div class="toolbar">
+        <button class="btn" onclick="navigateBack()"><i class="fa-solid fa-arrow-right"></i> رجوع</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <p>MillenniumSoft Academy — قالب تعليمي مرتب وفخم</p>
+  </footer>
+
+  <!-- ===========================
+       بيانات المراحل (قابلة للتعديل بسهولة)
+       هذا الملف ضمن نفس الـ HTML كـ JS object
+       =========================== -->
+  <script>
+    // js/data (مجمّع) — هنا تضيف/تعدل المواد والروابط لاحقاً
+    const ACADEMY = {
+      primary: {
+        key: "primary",
+        title: "المرحلة الابتدائية",
+        grades: [
+          { id: "6", title: "الصف السادس الابتدائي", terms: [1,2] }
+        ],
+        defaultMaterials: {
+          "1": [
+            { id:"arabic", title:"اللغة العربية", icon:"fa-book", branches: [] },
+            { id:"english", title:"اللغة الإنجليزية", icon:"fa-language", branches: [] },
+            { id:"math", title:"الاللعابيات والرياضيات المبسطة", icon:"fa-square-root-variable", branches:[
+                { id:"math_basic", title:"أساسيات رياضيات" }
+            ]},
+            { id:"science", title:"العلوم", icon:"fa-flask", branches:[
+                { id:"science_gen", title:"علوم عامة" }
+            ]}
+          ],
+          "2": [] // يمكن تعبئتها لاحقًا
+        }
+      },
+
+      preparatory: {
+        key: "preparatory",
+        title: "المرحلة الإعدادية",
+        grades: [
+          { id: "1_prep", title: "الصف الأول الإعدادي", terms: [1,2] },
+          { id: "2_prep", title: "الصف الثاني الإعدادي", terms: [1,2] },
+          { id: "3_prep", title: "الصف الثالث الإعدادي", terms: [1,2] }
+        ],
+        defaultMaterials: {
+          "1": [
+            { id:"arabic", title:"اللغة العربية", icon:"fa-book", branches: [] },
+            { id:"english", title:"اللغة الإنجليزية", icon:"fa-language", branches: [] },
+            { id:"math", title:"الرياضيات", icon:"fa-square-root-variable", branches: [
+                { id:"algebra", title:"جبر" }, { id:"geometry", title:"هندسة" }
+              ]},
+            { id:"science", title:"العلوم", icon:"fa-flask", branches: [
+                { id:"general_science", title:"علوم (مفاهيم)" }
+              ]},
+            { id:"social", title:"الدراسات", icon:"fa-landmark", branches:[
+                { id:"history", title:"تاريخ" }, { id:"geography", title:"جغرافيا" }
+              ]},
+            { id:"pe", title:"التربية الرياضية", icon:"fa-basketball", branches: [] }
+          ],
+          "2": [
+            { id:"arabic", title:"اللغة العربية", icon:"fa-book", branches: [] },
+            { id:"english", title:"اللغة الإنجليزية", icon:"fa-language", branches: [] },
+            { id:"math", title:"الرياضيات", icon:"fa-square-root-variable", branches: [
+                { id:"algebra", title:"جبر" }, { id:"geometry", title:"هندسة" }
+              ]},
+            { id:"science", title:"العلوم", icon:"fa-flask", branches:[
+                { id:"biology", title:"أحياء" }, { id:"chemistry", title:"كيمياء" }
+              ]},
+            { id:"social", title:"الدراسات", icon:"fa-landmark", branches:[
+                { id:"history", title:"تاريخ" }, { id:"geography", title:"جغرافيا" }
+              ]}
+          ]
+        }
+      },
+
+      secondary: {
+        key: "secondary",
+        title: "المرحلة الثانوية",
+        grades: [
+          { id: "1_sec", title: "الصف الأول الثانوي", terms: [1,2]},
+          { id: "2_sec", title: "الصف الثاني الثانوي", terms: [1,2]},
+          { id: "3_sec", title: "الصف الثالث الثانوي", terms: [1]}
+        ],
+        defaultMaterials: {
+          "1": [
+            { id:"arabic", title:"اللغة العربية", icon:"fa-book", branches: [] },
+            { id:"english", title:"اللغة الإنجليزية", icon:"fa-language", branches: [] },
+            { id:"math", title:"الرياضيات", icon:"fa-square-root-variable", branches:[
+                { id:"algebra", title:"جبر" }, { id:"geometry", title:"هندسة" }
+            ]},
+            { id:"science", title:"العلوم", icon:"fa-flask", branches:[
+                { id:"physics", title:"فيزياء" }, { id:"chemistry", title:"كيمياء" }, { id:"biology", title:"أحياء" }
+            ]},
+            { id:"social", title:"الدراسات", icon:"fa-landmark", branches:[
+                { id:"history", title:"تاريخ" }, { id:"geography", title:"جغرافيا" }
+            ]}
+          ]
+        }
+      },
+
+      diploma: {
+        key: "diploma",
+        title: "الدبلومة",
+        grades: [
+          { id: "d1", title: "برامج مهنية", terms: [1,2] }
+        ],
+        defaultMaterials: { "1": [] }
+      },
+
+      bachelor: {
+        key: "bachelor",
+        title: "البكالوريوس",
+        grades: [
+          { id: "b1", title: "المرحلة الجامعية", terms: [1,2] }
+        ],
+        defaultMaterials: { "1": [] }
+      },
+
+      postgraduate: {
+        key: "postgraduate",
+        title: "الدراسات العليا",
+        grades: [
+          { id: "pg1", title: "ماجستير / دكتوراه", terms: [1,2] }
+        ],
+        defaultMaterials: { "1": [] }
+      }
+    };
+  </script>
+
+  <!-- ===========================
+       App logic (Routing + Rendering)
+       =========================== -->
+  <script>
+    // حفظ الحالة للتراجع السهل
+    const NAV_STACK = [];
+
+    // عناصر DOM
+    const pages = {
+      home: document.getElementById('page-home'),
+      stage: document.getElementById('page-stage'),
+      materials: document.getElementById('page-materials'),
+      branches: document.getElementById('page-branches'),
+      videos: document.getElementById('page-videos')
+    };
+    const stagesGrid = document.getElementById('stagesGrid');
+    const gradesGrid = document.getElementById('gradesGrid');
+    const materialsGrid = document.getElementById('materialsGrid');
+    const branchGrid = document.getElementById('branchGrid');
+    const videosList = document.getElementById('videosList');
+    const homeBtn = document.getElementById('homeBtn');
+    const homeLink = document.getElementById('homeLink');
+
+    // الحالة الحالية
+    let STATE = {
+      stageKey: null,
+      gradeId: null,
+      term: null,
+      materialId: null,
+      branchId: null
+    };
+
+    // init
+    (function init(){
+      // تحميل خط
+      const l = document.createElement('link');
+      l.href = "https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;800&display=swap";
+      l.rel = "stylesheet";
+      document.head.appendChild(l);
+
+      renderHome();
+      bindHomeLink();
+      // handle open in new tab button
+      document.getElementById('openInNewTabBtn').addEventListener('click', ()=>{
+        // افتح نسخة بنفس الهَاش عشان تفتح في تبويب جديد
+        const hash = buildHashFromState();
+        window.open(window.location.href.split('#')[0] + '#' + hash, '_blank');
+      });
+
+      // لو الصفحة اتفتحت مع هاش، اعادة بناء الحالة
+      const existingHash = window.location.hash.replace('#','');
+      if(existingHash){
+        // parse and go
+        const obj = parseHash(existingHash);
+        if(obj && obj.page){
+          // navigate to that page
+          if(obj.page === 'materials') {
+            navigateTo('stage', true, obj);
+            navigateTo('materials', true, obj);
+          } else if(obj.page === 'branches'){
+            navigateTo('stage', true, obj);
+            navigateTo('materials', true, obj);
+            navigateTo('branches', true, obj);
+          } else if(obj.page === 'videos'){
+            navigateTo('stage', true, obj);
+            navigateTo('materials', true, obj);
+            navigateTo('branches', true, obj);
+            navigateTo('videos', true, obj);
+          }
+        }
+      }
+    })();
+
+    // ========== Rendering Home ==========
+    function renderHome(){
+      stagesGrid.innerHTML = '';
+      for(const key in ACADEMY){
+        const st = ACADEMY[key];
+        const a = document.createElement('div');
+        a.className = 'stage-card';
+        a.innerHTML = `
+          <div class="icon-wrap"><i class="fa-solid ${iconForStage(key)}"></i></div>
+          <h3>${st.title}</h3>
+          <p class="subtitle" style="margin:6px 0 0">${st.grades && st.grades.length ? st.grades.map(g=>g.title).slice(0,1)[0] + ' ...' : ''}</p>
+        `;
+        a.addEventListener('click', ()=> {
+          navigateTo('stage', false, { stage: key });
+        });
+        stagesGrid.appendChild(a);
+      }
+    }
+
+    function iconForStage(key){
+      switch(key){
+        case 'primary': return 'fa-school';
+        case 'preparatory': return 'fa-graduation-cap';
+        case 'secondary': return 'fa-chalkboard-teacher';
+        case 'diploma': return 'fa-certificate';
+        case 'bachelor': return 'fa-university';
+        case 'postgraduate': return 'fa-flask';
+        default: return 'fa-layer-group';
+      }
+    }
+
+    // ========== Navigation ==========
+    function showPage(name){
+      for(const p in pages) pages[p].classList.remove('active');
+      if(pages[name]) pages[name].classList.add('active');
+
+      // show/hide home back button
+      if(name === 'home') { homeBtn.style.display = 'none'; }
+      else { homeBtn.style.display = 'block'; }
+    }
+
+    function navigateTo(page, silent=false, params={}){
+      // manage stack
+      NAV_STACK.push({ page, params, prevState: JSON.stringify(STATE) });
+
+      if(page === 'home') {
+        STATE = { stageKey:null, gradeId:null, term:null, materialId:null, branchId:null };
+        renderHome();
+        showPage('home');
+        updateHash({ page: 'home' });
+        return;
+      }
+
+      if(page === 'stage'){
+        const stageKey = params.stage || params.stageKey || params.s || params.key;
+        if(!stageKey || !ACADEMY[stageKey]) {
+          alert('المرحلة غير موجودة');
+          return;
+        }
+        STATE.stageKey = stageKey;
+        renderStage(stageKey);
+        showPage('stage');
+        updateHash({ page: 'stage', stage: stageKey });
+        return;
+      }
+
+      if(page === 'materials'){
+        // params need gradeId and term
+        const gradeId = params.grade || params.g || params.gradeId;
+        const term = params.term || params.t;
+        if(!gradeId || !term){
+          alert('الصف أو الترم غير محدد');
+          return;
+        }
+        STATE.gradeId = gradeId;
+        STATE.term = String(term);
+        renderMaterials(STATE.stageKey, STATE.gradeId, STATE.term);
+        showPage('materials');
+        updateHash({ page: 'materials', stage: STATE.stageKey, grade: STATE.gradeId, term: STATE.term });
+        return;
+      }
+
+      if(page === 'branches'){
+        const materialId = params.material || params.m;
+        if(!materialId){
+          alert('المادة غير محددة');
+          return;
+        }
+        STATE.materialId = materialId;
+        renderBranches(STATE.stageKey, STATE.gradeId, STATE.term, STATE.materialId);
+        showPage('branches');
+        updateHash({ page: 'branches', stage: STATE.stageKey, grade: STATE.gradeId, term: STATE.term, material: STATE.materialId });
+        return;
+      }
+
+      if(page === 'videos'){
+        const branchId = params.branch || params.b;
+        if(!branchId){
+          alert('الفرع غير محدد');
+          return;
+        }
+        STATE.branchId = branchId;
+        renderVideos(STATE.stageKey, STATE.gradeId, STATE.term, STATE.materialId, STATE.branchId);
+        showPage('videos');
+        updateHash({ page: 'videos', stage: STATE.stageKey, grade: STATE.gradeId, term: STATE.term, material: STATE.materialId, branch: STATE.branchId });
+        return;
+      }
+    }
+
+    function navigateBack(){
+      NAV_STACK.pop(); // current
+      const prev = NAV_STACK.pop(); // previous
+      if(!prev) { navigateTo('home'); return; }
+      const { page, params } = prev;
+      navigateTo(page, true, params);
+    }
+
+    function updateHash(obj){
+      const hash = buildHashFromObj(obj);
+      window.location.hash = hash;
+    }
+
+    function buildHashFromObj(obj){
+      // build short param string
+      const p = new URLSearchParams();
+      p.set('page', obj.page);
+      if(obj.stage) p.set('stage', obj.stage);
+      if(obj.grade) p.set('grade', obj.grade);
+      if(obj.term) p.set('term', obj.term);
+      if(obj.material) p.set('material', obj.material);
+      if(obj.branch) p.set('branch', obj.branch);
+      return p.toString();
+    }
+
+    function buildHashFromState(){
+      return buildHashFromObj({
+        page: 'materials',
+        stage: STATE.stageKey,
+        grade: STATE.gradeId,
+        term: STATE.term
+      });
+    }
+
+    function parseHash(hashStr){
+      try{
+        const params = new URLSearchParams(hashStr);
+        const obj = {};
+        for(const [k,v] of params.entries()) obj[k]=v;
+        return obj;
+      }catch(e){
+        return null;
+      }
+    }
+
+    // ========== Render Stage (grades and term buttons) ==========
+    function renderStage(stageKey){
+      gradesGrid.innerHTML = '';
+      const stage = ACADEMY[stageKey];
+      document.getElementById('stageTitle').textContent = stage.title;
+      document.getElementById('stageSubtitle').textContent = 'اختر الصف ثم اضغط على الترم لعرض المواد';
+
+      (stage.grades || []).forEach(g=>{
+        const div = document.createElement('div');
+        div.className = 'grade-card';
+        div.innerHTML = `<h3>${g.title}</h3>
+          <p class="subtitle" style="margin:0;color:var(--muted)">${g.terms.length > 1 ? 'سنة دراسية ذات ترمين' : 'سنة بشهادة — ترم واحد'}</p>
+          <div class="term-buttons" style="margin-top:10px"></div>
+        `;
+        const tb = div.querySelector('.term-buttons');
+        g.terms.forEach(t=>{
+          const btn = document.createElement('button');
+          btn.className = 'term-btn';
+          btn.innerHTML = `<strong>الترم ${t}</strong><div style="font-size:12px;color:var(--muted)">عرض المواد</div>`;
+          btn.addEventListener('click', ()=> {
+            navigateTo('materials', false, { stage: stageKey, grade: g.id, term: t });
+          });
+          tb.appendChild(btn);
+        });
+        gradesGrid.appendChild(div);
+      });
+    }
+
+    // ========== Render Materials ==========
+    function renderMaterials(stageKey, gradeId, term){
+      materialsGrid.innerHTML = '';
+      const stage = ACADEMY[stageKey];
+      const materials = (stage && stage.defaultMaterials && stage.defaultMaterials[String(term)]) || [];
+
+      // header
+      document.getElementById('materialTitle').textContent = `${stage ? stage.title : ''} — ${gradeId} — الترم ${term}`;
+      document.getElementById('materialSubtitle').textContent = 'اضغط على المادة لرؤية فروعها أو مشاهدة الفيديوهات';
+
+      if(materials.length === 0){
+        materialsGrid.innerHTML = `<p style="color:var(--muted)">لا توجد مواد مُعرفة لهذا الترم. يمكنك تعديل قاعدة البيانات في الكود.</p>`;
+        return;
+      }
+
+      materials.forEach(mat=>{
+        const div = document.createElement('div');
+        div.className = 'material-card';
+        div.innerHTML = `<i class="fa-solid ${mat.icon || 'fa-book'}"></i>
+          <div class="material-title" style="margin-top:8px">${mat.title}</div>
+          <small style="margin-top:6px;color:var(--muted)">${(mat.branches && mat.branches.length) ? (mat.branches.length + ' فرع') : 'لا توجد فروع'}</small>
+        `;
+        div.addEventListener('click', ()=>{
+          if(mat.branches && mat.branches.length){
+            navigateTo('branches', false, { stage: stageKey, grade: gradeId, term: term, material: mat.id });
+          } else {
+            // لو مفيش فروع نعرض فيديوهات افتراضية
+            renderVideosInline(mat, materialsGrid);
+          }
+        });
+        materialsGrid.appendChild(div);
+      });
+
+      // تغيير زر فتح في تبويب جديد بحيث يحمل الهَاش الحالي
+      document.getElementById('openInNewTabBtn').onclick = function(){
+        const hash = buildHashFromObj({ page: 'materials', stage: stageKey, grade: gradeId, term: term });
+        window.open(window.location.href.split('#')[0] + '#' + hash, '_blank');
+      };
+    }
+
+    // ========== Render Branches ==========
+    function renderBranches(stageKey, gradeId, term, materialId){
+      branchGrid.innerHTML = '';
+      const stage = ACADEMY[stageKey];
+      const materials = (stage && stage.defaultMaterials && stage.defaultMaterials[String(term)]) || [];
+      const mat = materials.find(m=>m.id === materialId);
+      if(!mat){
+        branchGrid.innerHTML = `<p style="color:var(--muted)">المادة غير موجودة في هذا الترم.</p>`;
+        return;
+      }
+      document.getElementById('branchTitle').textContent = `${mat.title} — الفروع`;
+      document.getElementById('branchSubtitle').textContent = 'اضغط على الفرع لعرض الفيديوهات الخاصة به';
+
+      mat.branches.forEach(br=>{
+        const a = document.createElement('div');
+        a.className = 'branch-card';
+        a.innerHTML = `<div style="font-weight:700">${br.title}</div><small style="color:var(--muted)">عرض الفيديوهات</small>`;
+        a.addEventListener('click', ()=>{
+          navigateTo('videos', false, { stage: stageKey, grade: gradeId, term: term, material: materialId, branch: br.id });
+        });
+        branchGrid.appendChild(a);
+      });
+    }
+
+    // ========== Render Videos Page (for a branch) ==========
+    function renderVideos(stageKey, gradeId, term, materialId, branchId){
+      videosList.innerHTML = '';
+      // عنوان
+      const stage = ACADEMY[stageKey];
+      const materials = (stage && stage.defaultMaterials && stage.defaultMaterials[String(term)]) || [];
+      const mat = materials.find(m=>m.id === materialId) || { title: materialId };
+      const branchTitle = (mat.branches && mat.branches.find(b=>b.id === branchId) && mat.branches.find(b=>b.id === branchId).title) || branchId;
+      document.getElementById('videosTitle').textContent = `${mat.title} — ${branchTitle}`;
+      document.getElementById('videosSubtitle').textContent = 'اضغط فتح لفتح الفيديو في يوتيوب';
+
+      // مثال افتراضي: لو عندك روابط فعلية ضعها هنا داخل مصفوفة
+      const exampleVideos = [
+        // ضع هنا روابط الفيديو الحقيقية للأمثلة إذا أردت
+        { title:`مراجعة ${branchTitle} — فيديو 1`, duration:'25:10', url:'#' },
+        { title:`شرح ${branchTitle} — فيديو 2`, duration:'18:34', url:'#' },
+        { title:`تمارين ${branchTitle} — فيديو 3`, duration:'22:05', url:'#' },
+        { title:`أسئلة متوقعة ${branchTitle} — فيديو 4`, duration:'30:40', url:'#' }
+      ];
+
+      exampleVideos.forEach(v=>{
+        const item = document.createElement('div');
+        item.className = 'video-item';
+        item.innerHTML = `<div class="meta"><div class="title">${v.title}</div><div class="duration">${v.duration}</div></div>
+          <div>
+            <button class="open-btn" onclick="window.open('${v.url}','_blank')">فتح</button>
+            <button class="btn" style="margin-right:8px" onclick="copyToClipboard('${v.url}')"><i class="fa-regular fa-copy"></i></button>
+          </div>`;
+        videosList.appendChild(item);
+      });
+
+      // زر لتحميل/لصق الروابط دفعة واحدة (فتح مودال بسيط)
+      const addBtn = document.createElement('button');
+      addBtn.className = 'btn';
+      addBtn.textContent = 'إضافة روابط يوتيوب (كل رابط في سطر)';
+      addBtn.style.marginTop = '12px';
+      addBtn.onclick = showAddLinksPrompt;
+      videosList.appendChild(addBtn);
+
+      function showAddLinksPrompt(){
+        const txt = prompt('ألصق هنا روابط الفيديوهات (كل رابط في سطر):');
+        if(!txt) return;
+        const lines = txt.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+        // إزالة العناصر الافتراضية وإضافة الحقيقية
+        videosList.innerHTML = '';
+        lines.forEach(link=>{
+          const title = link.split('v=')[1] ? decodeURIComponent(link.split('v=')[1].split('&')[0]) : link;
+          const item = document.createElement('div');
+          item.className = 'video-item';
+          item.innerHTML = `<div class="meta"><div class="title">🎬 ${title}</div><div class="duration">${'—'}</div></div>
+            <div>
+              <button class="open-btn" onclick="window.open('${link}','_blank')">فتح</button>
+              <button class="btn" style="margin-right:8px" onclick="copyToClipboard('${link}')"><i class="fa-regular fa-copy"></i></button>
+            </div>`;
+          videosList.appendChild(item);
+        });
+      }
+    }
+
+    // ========== Inline videos for material without branches ==========
+    function renderVideosInline(mat, container){
+      container.innerHTML = `<h3 style="margin-top:6px">${mat.title} — فيديوهات</h3>`;
+      const list = document.createElement('div');
+      list.className = 'video-list';
+      for(let i=1;i<=4;i++){
+        const item = document.createElement('div');
+        item.className = 'video-item';
+        item.innerHTML = `<div class="meta"><div class="title">🎥 فيديو ${i} — ${mat.title}</div><div class="duration">مدة: ${10+i}:0${i}</div></div>
+          <div><button class="open-btn" onclick="alert('ضع رابط اليوتيوب الخاص بهذا الفيديو في الكود')">فتح</button></div>`;
+        list.appendChild(item);
+      }
+      container.appendChild(list);
+    }
+
+    // ========== Helper functions ==========
+    function bindHomeLink(){
+      homeLink.addEventListener('click', (e)=>{
+        e.preventDefault();
+        navigateTo('home');
+      });
+    }
+
+    function copyToClipboard(text){
+      if(!text || text === '#') { alert('لا يوجد رابط للنسخ'); return; }
+      navigator.clipboard?.writeText(text).then(()=> alert('تم نسخ الرابط للحافظة'), ()=> alert('فشل النسخ'));
+    }
+
+    function parseHash(hashStr){
+      try{
+        const params = new URLSearchParams(hashStr);
+        const obj = {};
+        for(const [k,v] of params.entries()) obj[k]=v;
+        return obj;
+      }catch(e){ return null; }
+    }
+
+    // make parseHash available globally for init usage
+    window.parseHash = parseHash;
+
+    // expose navigateTo for debugging / console use
+    window.navigateTo = navigateTo;
+    window.navigateBack = navigateBack;
+
+  </script>
+</body>
+</html>
